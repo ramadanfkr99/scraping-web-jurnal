@@ -31,6 +31,33 @@ input, textarea, [data-baseweb="select"] {color:#172b4d !important;}
 [data-testid="stDataFrame"] {background:#ffffff !important;}
 [data-testid="stDataFrame"] * {color:#24364b;}
 button[kind="primary"] {background:#c83e55 !important;border-color:#c83e55 !important;}
+/* Keep form controls readable on mobile browsers that apply dark-mode styling. */
+input, textarea, select,
+[data-baseweb="input"] input,
+[data-baseweb="textarea"] textarea,
+[data-baseweb="select"] > div,
+[data-testid="stNumberInput"] [data-baseweb="input"] > div,
+[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+    color:#172b4d !important;
+    background-color:#ffffff !important;
+    -webkit-text-fill-color:#172b4d !important;
+    color-scheme:light !important;
+}
+[data-baseweb="select"] *,
+[data-baseweb="input"] *,
+[data-baseweb="textarea"] * { color:#172b4d !important; }
+[data-baseweb="popover"] [role="option"] { color:#172b4d !important; background:#ffffff !important; }
+@media (max-width: 768px) {
+    .block-container {padding-left:1rem !important;padding-right:1rem !important;padding-top:1rem !important;}
+    div[data-testid="stHorizontalBlock"] {flex-wrap:wrap !important;gap:.65rem !important;}
+    div[data-testid="stHorizontalBlock"] > div[data-testid="column"] {
+        flex:1 1 100% !important;width:100% !important;min-width:100% !important;
+    }
+    .hero {padding:1.1rem !important;}
+    .hero h1 {font-size:1.55rem !important;}
+    [data-testid="stMetric"] {padding:.25rem 0 !important;}
+    button {white-space:normal !important;}
+}
 </style>
 """, unsafe_allow_html=True)
 
