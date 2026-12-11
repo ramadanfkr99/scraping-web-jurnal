@@ -1031,9 +1031,21 @@ with tab_stats:
     sm3.metric("Artikel dengan DOI", f"{doi_count:,}")
     sm4.metric("Artikel dengan abstrak", f"{abstract_count:,}")
     st.markdown("#### Artikel per tahun")
-    by_year = query_df("SELECT publication_year AS Tahun, COUNT(*) AS Artikel FROM articles WHERE publication_year IS NOT NULL GROUP BY publication_year ORDER BY publication_year DESC LIMIT 30")
+    # PostgreSQL folds unquoted aliases to lowercase ("Tahun" -> "tahun").
+    # Resolve the column case-insensitively so the chart works on both
+    # PostgreSQL/Neon and SQLite deployments.
+    by_year = query_df('SELECT publication_year AS "Tahun", COUNT(*) AS "Artikel" FROM articles WHERE publication_year IS NOT NULL GROUP BY publication_year ORDER BY publication_year DESC LIMIT 30')
     if not by_year.empty:
-        st.bar_chart(by_year.set_index("Tahun"))
+        year_column = next((col for col in by_year.columns if str(col).strip().lower() == "tahun"), None)
+        if year_column is not None:
+            by_year[year_column] = pd.to_numeric(by_year[year_column], errors="coerce")
+            by_year = by_year.dropna(subset=[year_column]).sort_values(year_column)
+            if not by_year.empty:
+                st.bar_chart(by_year.set_index(year_column))
+            else:
+                st.info("Belum ada data tahun publikasi yang valid.")
+        else:
+            st.info("Data tahun publikasi tersedia, tetapi kolom tahun tidak dikenali. Data artikel tetap tersimpan.")
     else:
         st.info("Belum ada data tahun publikasi.")
     st.markdown("#### Artikel berdasarkan sumber")

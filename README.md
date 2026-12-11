@@ -39,3 +39,10 @@ Sintaks Python dan struktur ZIP diperiksa secara lokal. Keberhasilan pengambilan
 - Tidak menghapus atau mereset database dan antrean sinkronisasi yang sudah ada.
 
 Catatan: patch ini memperbaiki bug lokal yang terlihat pada traceback. Ketersediaan Crossref/OAI-PMH tetap bergantung pada server sumber dan jaringan; tidak ada aplikasi yang dapat menjamin server eksternal selalu bebas HTTP 500.
+
+
+## Patch V4 — Statistics chart fix
+
+- Memperbaiki grafik Artikel per tahun agar nama kolom kompatibel dengan PostgreSQL/Neon yang mengubah alias SQL tanpa tanda kutip menjadi huruf kecil.
+- Nama kolom tahun sekarang dicari tanpa membedakan kapitalisasi dan nilai tahun divalidasi sebelum grafik dibuat.
+- Patch hanya mengubah tampilan statistik; tidak menghapus, mereset, atau memindahkan data database.
